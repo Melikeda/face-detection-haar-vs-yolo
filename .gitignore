@@ -4,6 +4,7 @@ images/
 *.jpg
 *.jpeg
 *.png
+!figures/*.png
 # models and caches
 *.pt
 runs/
