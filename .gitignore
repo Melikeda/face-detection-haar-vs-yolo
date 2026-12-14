@@ -1,0 +1,11 @@
+# private data (contains faces)
+data/
+images/
+*.jpg
+*.jpeg
+*.png
+# models and caches
+*.pt
+runs/
+.ipynb_checkpoints/
+__pycache__/
