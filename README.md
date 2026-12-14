@@ -44,7 +44,9 @@ The dataset is **not included** for privacy reasons. To run the notebooks, use y
 Models: [haarcascade_frontalface_default.xml](https://github.com/opencv/opencv/tree/4.x/data/haarcascades), [yolov8n-face](https://github.com/akanametov/yolo-face) (release 1.0.0).
 
 ## Team
-Zeynep Sağlam, Melike Eda Külahcı, Büşra Oykut
+- [Zeynep Sağlam](https://github.com/zeynepsgllm)
+- [Melike Eda Külahcı](https://github.com/Melikeda)
+- [Büşra Oykut](https://github.com/busraoykut)
 
 Digital Image Processing course project, Department of Computer Engineering, Düzce University (2026). Instructor: Pakize Erdoğmuş.
 
