@@ -23,6 +23,13 @@ Face detection and people counting with a classical detector (Haar Cascade) and 
 - No method solved backlight.
 - CLAHE made Haar worse (false positives rose from 49 to 65).
 
+## Figures
+![F1 score per category on original images](figures/f1_per_category.png)
+
+![Change in F1 per enhancement method](figures/f1_change_by_enhancement.png)
+
+*Values taken from the project report (Tables 5 and 6).*
+
 ## Project structure
 ```
 notebooks/
@@ -34,14 +41,26 @@ notebooks/
 results/                         # result tables (CSV)
 ```
 
-## Running
-The notebooks were developed on Google Colab (CPU).
+## How to reproduce
+The notebooks were developed on Google Colab (CPU only). To install the pinned dependencies locally:
 ```bash
 pip install -r requirements.txt
 ```
-The dataset is **not included** for privacy reasons. To run the notebooks, use your own images with YOLO-format labels and update the paths.
 
-Models: [haarcascade_frontalface_default.xml](https://github.com/opencv/opencv/tree/4.x/data/haarcascades), [yolov8n-face](https://github.com/akanametov/yolo-face) (release 1.0.0).
+1. Create the folder `MyDrive/face-detection-project` in Google Drive. The notebooks expect this path; change `PROJECT_DIR` at the top of each notebook if yours differs.
+2. Add your own data. The original dataset is **not included** because it contains photos of people.
+   ```
+   face-detection-project/
+   ├── data/
+   │   ├── images/     # one sub-folder per category (e.g. 1_normal, 2_lowlight, ...)
+   │   └── labels/     # YOLO-format <image_name>.txt files + face_counts.csv
+   ├── code/models/    # filled automatically by notebook 01
+   └── results/        # CSV outputs written by notebooks 01-03
+   ```
+3. Run the notebooks in order, `00` to `04`. Notebook 01 downloads the models ([haarcascade_frontalface_default.xml](https://github.com/opencv/opencv/tree/4.x/data/haarcascades) from OpenCV 4.x and [yolov8n-face](https://github.com/akanametov/yolo-face), release 1.0.0) into `code/models/`.
+4. Some demo cells (notebooks 01, 02 and 04) read extra example photos from a `test_teacher/` folder. These are not included; skip those cells or point them at your own images.
+
+Detection is deterministic: the same images and settings always give the same boxes.
 
 ## Team
 - [Zeynep Sağlam](https://github.com/zeynepsgllm)
@@ -51,3 +70,6 @@ Models: [haarcascade_frontalface_default.xml](https://github.com/opencv/opencv/t
 Digital Image Processing course project, Department of Computer Engineering, Düzce University (2026). Instructor: Pakize Erdoğmuş.
 
 AI tools (Claude, Roboflow auto-label) assisted with parts of the code, the report and the annotation.
+
+## License
+Released under the [GNU Affero General Public License v3.0](LICENSE). It is the same license family as Ultralytics YOLO, which this project uses.
