@@ -1,0 +1,8 @@
+detector,enhancement,normal,lowlight,backlight,small,occluded,decoy
+Haar,brightness_contrast,0.05,0.0,0.06,-0.02,-0.02,0.0
+  Haar,hist_equalization,0.01,0.08,0.01,-0.01,-0.02,0.05
+  Haar,clahe,-0.07,0.08,0.03,-0.02,-0.01,0.0
+  YOLO,brightness_contrast,0.0,0.06,0.0,0.02,-0.05,0.04
+  YOLO,hist_equalization,0.0,0.12,0.0,0.02,-0.05,0.0
+  YOLO,clahe,0.0,0.12,0.0,0.0,-0.04,0.04
+  
